@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestionale Giardinaggio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
+        form { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <form id="timeForm">
+        <h2>Segna Ore Lavoro</h2>
+        <input type="text" id="employee" placeholder="Nome Dipendente" required>
+        <input type="text" id="client" placeholder="Nome Cliente" required>
+        <input type="number" id="hours" placeholder="Ore lavorate (es: 4.5)" step="0.5" required>
+        <button type="submit" id="submitBtn">Invia Rapportino</button>
+    </form>
+
+    <script>
+        const scriptURL = 'INSERISCI_URL_GOOGLE_APPS_SCRIPT_QUI';
+        const form = document.getElementById('timeForm');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => alert('Ore registrate con successo!'))
+                .catch(error => console.error('Errore!', error.message));
+        });
+    </script>
+</body>
+</html>
